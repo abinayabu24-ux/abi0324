@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Enter My Heart ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family:Arial;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+/* Red Floating Hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  color:red;
+  font-size:20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-100vh); opacity:0;}
+}
+
+input{
+  padding:10px;
+  margin:5px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  background:red;
+  color:white;
+  font-weight:bold;
+}
+
+button:hover{
+  background:white;
+  color:red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔐 Enter My Heart</h1>
+
+<input type="text" id="username" placeholder="Username"><br>
+<input type="password" id="password" placeholder="Password"><br>
+<button onclick="login()">Login ❤️</button>
+
+<script>
+
+/* LOGIN DETAILS */
+function login(){
+  const user=document.getElementById("username").value;
+  const pass=document.getElementById("password").value;
+
+  if(user==="Arulkumar" && pass==="Abinaya"){
+    window.location.href="surprise.html";
+  } else{
+    alert("OOPSS,,,Wrong Password come on try again 💔");
+  }
+}
+
+/* Red Floating Hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*25+15+"px";
+  heart.style.animationDuration=Math.random()*3+3+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
